@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Stale selector fixture</title></head>
+<body>
+  <h1>Stale selector fixture</h1>
+  <div id="app">
+    <button id="action" onclick="document.getElementById('status').textContent='done';">Run action</button>
+  </div>
+  <p id="status">idle</p>
+  <script>
+    window.rerenderButton = function () {
+      var old = document.getElementById('action');
+      var fresh = old.cloneNode(true);
+      fresh.removeAttribute('data-agent-id');
+      old.parentNode.replaceChild(fresh, old);
+    };
+  </script>
+</body>
+</html>
